@@ -1,6 +1,6 @@
 {
  "schema_version": 2,
- "generated_at": "2026-12-09T10:05:54+01:00",
+ "generated_at": "2026-12-09T14:00:25+01:00",
  "owner": "hermes-model-info",
  "counterpart_file": "model.json",
  "public_url": "https://raw.githubusercontent.com/okkieokkals/model-market/main/hermes.json",
@@ -8,25 +8,26 @@
   "price": "USD per agent task, Terminal-Bench 4.1 token profile: (in-cached)*price_in + cached*cache_read + out*price_out",
   "probe": "real POST /chat/completions with a get_time tool; verdict from the HTTP status and whether a tool_call came back",
   "timestamps": "checked_at = last test; last_updated = last VALUE change",
-  "measured_costs": "summed from each profile's state.db session_model_usage; estimated_cost_usd is the provider LIST rate, not the bill"
+  "measured_costs": "summed from each profile's state.db session_model_usage; estimated_cost_usd is the provider LIST rate, not the bill",
+  "cache_probes": "same ~14k-token prefix sent twice per pinned upstream; a caching gateway reports cached_tokens on the 2nd call and bills it at the read rate, so cold_cost vs warm_cost is the real cache discount"
  },
  "registry": {
-  "models": 1081,
-  "routes": 2052,
+  "models": 955,
+  "routes": 1930,
   "scored_models": 30,
-  "generated": "2026-11-26T11:07:43+00:00",
+  "generated": "2026-12-09T12:55:08+00:00",
   "sources": {
    "hermes_index": 18,
-   "tbench": 67,
-   "respan": 957,
-   "openrouter": 474,
-   "nous": 409,
-   "zen": 108,
+   "tbench": 70,
+   "respan": 1021,
+   "openrouter": 475,
+   "nous": 414,
+   "zen": 116,
    "telnyx": 12,
-   "gemini": 16
+   "gemini": 14
   },
-  "checked_at": "2026-12-09T10:05:54+01:00",
-  "last_updated": "2026-12-09T10:05:54+01:00"
+  "checked_at": "2026-12-09T14:00:25+01:00",
+  "last_updated": "2026-12-09T14:00:25+01:00"
  },
  "fleet": [
   {
@@ -39,30 +40,30 @@
    ],
    "fallback_count": 1,
    "probe_ok": null,
-   "checked_at": "2026-12-09T10:05:54+01:00",
+   "checked_at": "2026-12-09T14:00:02+01:00",
    "last_updated": "2026-12-05T10:05:54+01:00"
   },
   {
-   "profile": "alucord",
+   "profile": "openrouter-deepinfra-flex",
    "model": "deepseek/deepseek-v4.1-flash-1017",
    "provider": "custom:openrouter-deepinfra-flex",
-   "pin": "river",
+   "pin": "deepinfra/fp8/flex",
    "fallbacks": [],
    "fallback_count": 0,
    "probe_ok": true,
-   "checked_at": "2026-12-09T10:05:54+01:00",
-   "last_updated": "2026-12-09T10:05:54+01:00"
+   "checked_at": "2026-12-09T14:00:02+01:00",
+   "last_updated": "2026-12-09T14:00:02+01:00"
   },
   {
-   "profile": "brainy",
+   "profile": "openrouter-sol-flex",
    "model": "openai/gpt-6.1-sol",
    "provider": "custom:openrouter-sol-flex",
    "pin": "openai/flex",
    "fallbacks": [],
    "fallback_count": 0,
-   "probe_ok": null,
-   "checked_at": "2026-12-09T10:05:54+01:00",
-   "last_updated": "2026-11-25T19:44:36+01:00"
+   "probe_ok": true,
+   "checked_at": "2026-12-09T14:00:02+01:00",
+   "last_updated": "2026-12-09T14:00:02+01:00"
   },
   {
    "profile": "crap",
@@ -72,8 +73,8 @@
    "fallbacks": [],
    "fallback_count": 0,
    "probe_ok": true,
-   "checked_at": "2026-12-09T10:05:54+01:00",
-   "last_updated": "2026-12-09T10:05:54+01:00"
+   "checked_at": "2026-12-09T14:00:02+01:00",
+   "last_updated": "2026-12-09T14:00:02+01:00"
   },
   {
    "profile": "dealer",
@@ -83,8 +84,8 @@
    "fallbacks": [],
    "fallback_count": 0,
    "probe_ok": true,
-   "checked_at": "2026-12-09T10:05:54+01:00",
-   "last_updated": "2026-12-09T10:05:54+01:00"
+   "checked_at": "2026-12-09T14:00:02+01:00",
+   "last_updated": "2026-12-09T14:00:02+01:00"
   },
   {
    "profile": "dsworkie",
@@ -94,8 +95,8 @@
    "fallbacks": [],
    "fallback_count": 0,
    "probe_ok": true,
-   "checked_at": "2026-12-09T10:05:54+01:00",
-   "last_updated": "2026-12-09T10:05:54+01:00"
+   "checked_at": "2026-12-09T14:00:02+01:00",
+   "last_updated": "2026-12-09T14:00:02+01:00"
   },
   {
    "profile": "model-info",
@@ -105,8 +106,8 @@
    "fallbacks": [],
    "fallback_count": 0,
    "probe_ok": true,
-   "checked_at": "2026-12-09T10:05:54+01:00",
-   "last_updated": "2026-12-09T10:05:54+01:00"
+   "checked_at": "2026-12-09T14:00:02+01:00",
+   "last_updated": "2026-12-09T14:00:02+01:00"
   },
   {
    "profile": "pal",
@@ -116,8 +117,8 @@
    "fallbacks": [],
    "fallback_count": 0,
    "probe_ok": true,
-   "checked_at": "2026-12-09T10:05:54+01:00",
-   "last_updated": "2026-12-09T10:05:54+01:00"
+   "checked_at": "2026-12-09T14:00:02+01:00",
+   "last_updated": "2026-12-09T14:00:02+01:00"
   },
   {
    "profile": "pcrawl",
@@ -129,8 +130,8 @@
    ],
    "fallback_count": 1,
    "probe_ok": true,
-   "checked_at": "2026-12-09T10:05:54+01:00",
-   "last_updated": "2026-12-09T10:05:54+01:00"
+   "checked_at": "2026-12-09T14:00:02+01:00",
+   "last_updated": "2026-12-09T14:00:02+01:00"
   },
   {
    "profile": "second-brain",
@@ -140,8 +141,8 @@
    "fallbacks": [],
    "fallback_count": 0,
    "probe_ok": true,
-   "checked_at": "2026-12-09T10:05:54+01:00",
-   "last_updated": "2026-12-09T10:05:54+01:00"
+   "checked_at": "2026-12-09T14:00:02+01:00",
+   "last_updated": "2026-12-09T14:00:02+01:00"
   },
   {
    "profile": "seer",
@@ -151,8 +152,8 @@
    "fallbacks": [],
    "fallback_count": 0,
    "probe_ok": true,
-   "checked_at": "2026-12-09T10:05:54+01:00",
-   "last_updated": "2026-12-09T10:05:54+01:00"
+   "checked_at": "2026-12-09T14:00:02+01:00",
+   "last_updated": "2026-12-09T14:00:02+01:00"
   },
   {
    "profile": "workie",
@@ -162,11 +163,25 @@
    "fallbacks": [],
    "fallback_count": 0,
    "probe_ok": true,
-   "checked_at": "2026-12-09T10:05:54+01:00",
-   "last_updated": "2026-12-09T10:05:54+01:00"
+   "checked_at": "2026-12-09T14:00:02+01:00",
+   "last_updated": "2026-12-09T14:00:02+01:00"
   }
  ],
  "measured_costs": [
+  {
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "route": "openrouter",
+   "usd_per_task": 0.0002,
+   "usd_total": 0.012,
+   "n_tasks": 61,
+   "input_tokens": 112510,
+   "output_tokens": 29393,
+   "cache_hit": 0.9717,
+   "window": "last 7d",
+   "cost_source": "provider list rate (estimated_cost_usd), not the bill",
+   "checked_at": "2026-12-09T14:00:02+01:00",
+   "last_updated": "2026-12-09T14:00:02+01:00"
+  },
   {
    "model": "grok-4.7",
    "route": "xai-oauth",
@@ -178,22 +193,22 @@
    "cache_hit": 0.9369,
    "window": "last 7d",
    "cost_source": "provider list rate (estimated_cost_usd), not the bill",
-   "checked_at": "2026-12-09T10:05:54+01:00",
-   "last_updated": "2026-12-09T10:05:54+01:00"
+   "checked_at": "2026-12-09T14:00:02+01:00",
+   "last_updated": "2026-12-09T14:00:02+01:00"
   },
   {
    "model": "DeepSeek-V4.1-Flash",
    "route": "custom",
    "usd_per_task": 0.0,
    "usd_total": 0.0,
-   "n_tasks": 233,
-   "input_tokens": 391777,
-   "output_tokens": 112595,
-   "cache_hit": 0.9367,
+   "n_tasks": 204,
+   "input_tokens": 361167,
+   "output_tokens": 108309,
+   "cache_hit": 0.937,
    "window": "last 7d",
    "cost_source": "provider list rate (estimated_cost_usd), not the bill",
-   "checked_at": "2026-12-09T10:05:54+01:00",
-   "last_updated": "2026-12-09T10:05:54+01:00"
+   "checked_at": "2026-12-09T14:00:02+01:00",
+   "last_updated": "2026-12-09T14:00:02+01:00"
   },
   {
    "model": "DeepSeek-V4-Flash",
@@ -206,11 +221,11 @@
    "cache_hit": 0.8667,
    "window": "last 7d",
    "cost_source": "provider list rate (estimated_cost_usd), not the bill",
-   "checked_at": "2026-12-09T10:05:54+01:00",
-   "last_updated": "2026-12-09T10:05:54+01:00"
+   "checked_at": "2026-12-09T14:00:02+01:00",
+   "last_updated": "2026-12-09T14:00:02+01:00"
   }
  ],
- "respan_spend_today_usd": 0.0,
+ "respan_spend_today_usd": 1.9e-05,
  "probes": [
   {
    "route": "Respan (60% gateway discount)",
@@ -225,14 +240,14 @@
    ],
    "http_status": 200,
    "ttft_s": null,
-   "total_s": 1.72,
+   "total_s": 1.21,
    "runs": 1,
    "tool_call_ok": true,
    "verdict": "usable",
    "error": null,
-   "at": "2026-12-09T10:05:44+01:00",
-   "checked_at": "2026-12-09T10:05:44+01:00",
-   "last_updated": "2026-12-09T10:05:44+01:00"
+   "at": "2026-12-09T13:59:39+01:00",
+   "checked_at": "2026-12-09T13:59:39+01:00",
+   "last_updated": "2026-12-09T13:59:39+01:00"
   },
   {
    "route": "OpenRouter River",
@@ -247,14 +262,14 @@
    ],
    "http_status": 200,
    "ttft_s": null,
-   "total_s": 1.01,
+   "total_s": 5.49,
    "runs": 1,
    "tool_call_ok": true,
    "verdict": "usable",
    "error": null,
-   "at": "2026-12-09T10:05:45+01:00",
-   "checked_at": "2026-12-09T10:05:45+01:00",
-   "last_updated": "2026-12-09T10:05:45+01:00"
+   "at": "2026-12-09T13:59:45+01:00",
+   "checked_at": "2026-12-09T13:59:45+01:00",
+   "last_updated": "2026-12-09T13:59:45+01:00"
   },
   {
    "route": "OpenRouter Ionstream Flex",
@@ -269,21 +284,21 @@
    ],
    "http_status": 404,
    "ttft_s": null,
-   "total_s": 0.04,
+   "total_s": 0.06,
    "runs": 1,
    "tool_call_ok": false,
    "verdict": "unreachable",
    "error": "{\"error\":{\"message\":\"No allowed providers are available for the selected model. Providers serving deepseek/deepseek-v4.1-flash-20261017: sail-research, wafer, particle-ai, ambient, cohere, pearl-resea",
-   "at": "2026-12-09T10:05:45+01:00",
-   "checked_at": "2026-12-09T10:05:45+01:00",
-   "last_updated": "2026-12-09T10:05:45+01:00"
+   "at": "2026-12-09T13:59:45+01:00",
+   "checked_at": "2026-12-09T13:59:45+01:00",
+   "last_updated": "2026-12-09T13:59:45+01:00"
   },
   {
    "route": "OpenRouter Particle AI Flex",
    "model": "deepseek/deepseek-v4.1-flash-1017",
    "provider": "openrouter",
    "pin": "particle-ai/us/flex",
-   "price_per_task_usd": 0.3379,
+   "price_per_task_usd": 0.4936,
    "price": [
     null,
     null,
@@ -291,14 +306,14 @@
    ],
    "http_status": 200,
    "ttft_s": null,
-   "total_s": 0.4,
+   "total_s": 1.94,
    "runs": 1,
    "tool_call_ok": true,
    "verdict": "usable",
    "error": null,
-   "at": "2026-12-09T10:05:46+01:00",
-   "checked_at": "2026-12-09T10:05:46+01:00",
-   "last_updated": "2026-12-09T10:05:46+01:00"
+   "at": "2026-12-09T13:59:47+01:00",
+   "checked_at": "2026-12-09T13:59:47+01:00",
+   "last_updated": "2026-12-09T13:59:47+01:00"
   },
   {
    "route": "AMD Token Lab (free dev credits)",
@@ -313,14 +328,14 @@
    ],
    "http_status": 200,
    "ttft_s": null,
-   "total_s": 4.2,
+   "total_s": 1.27,
    "runs": 1,
    "tool_call_ok": true,
    "verdict": "usable",
    "error": null,
-   "at": "2026-12-09T10:05:50+01:00",
-   "checked_at": "2026-12-09T10:05:50+01:00",
-   "last_updated": "2026-12-09T10:05:50+01:00"
+   "at": "2026-12-09T13:59:48+01:00",
+   "checked_at": "2026-12-09T13:59:48+01:00",
+   "last_updated": "2026-12-09T13:59:48+01:00"
   },
   {
    "route": "Nous Portal (undated deepseek-v4.1-flash)",
@@ -335,14 +350,14 @@
    ],
    "http_status": 402,
    "ttft_s": null,
-   "total_s": 0.43,
+   "total_s": 0.19,
    "runs": 1,
    "tool_call_ok": false,
    "verdict": "unreachable",
    "error": "{\"status\":402,\"message\":\"Insufficient available credits for this inference request. Add credits or lower the requested maximum output tokens.\"}",
-   "at": "2026-12-09T10:05:51+01:00",
-   "checked_at": "2026-12-09T10:05:51+01:00",
-   "last_updated": "2026-12-09T10:05:51+01:00"
+   "at": "2026-12-09T13:59:48+01:00",
+   "checked_at": "2026-12-09T13:59:48+01:00",
+   "last_updated": "2026-12-09T13:59:48+01:00"
   },
   {
    "route": "Google AI Studio (free tier)",
@@ -355,16 +370,16 @@
     null,
     0.0
    ],
-   "http_status": 503,
+   "http_status": 200,
    "ttft_s": null,
-   "total_s": 1.5,
+   "total_s": 2.42,
    "runs": 1,
-   "tool_call_ok": false,
-   "verdict": "unreachable",
-   "error": "[{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n]",
-   "at": "2026-12-09T10:05:52+01:00",
-   "checked_at": "2026-12-09T10:05:52+01:00",
-   "last_updated": "2026-12-09T10:05:52+01:00"
+   "tool_call_ok": true,
+   "verdict": "usable",
+   "error": null,
+   "at": "2026-12-09T13:59:51+01:00",
+   "checked_at": "2026-12-09T13:59:51+01:00",
+   "last_updated": "2026-12-09T13:59:51+01:00"
   },
   {
    "route": "xAI OAuth (Grok plan)",
@@ -384,9 +399,97 @@
    "tool_call_ok": false,
    "verdict": "unreachable",
    "error": "no credential",
-   "at": "2026-12-09T10:05:52+01:00",
-   "checked_at": "2026-12-09T10:05:52+01:00",
-   "last_updated": "2026-12-09T10:05:52+01:00"
+   "at": "2026-12-09T13:59:51+01:00",
+   "checked_at": "2026-12-09T13:59:51+01:00",
+   "last_updated": "2026-12-09T13:59:51+01:00"
+  },
+  {
+   "route": "OpenRouter Sail Research fp4/us flex (cheapest live)",
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "provider": "openrouter",
+   "pin": "sail-research/fp4/us",
+   "price_per_task_usd": 0.1482,
+   "price": [
+    0.02,
+    0.2,
+    0.001
+   ],
+   "http_status": 200,
+   "ttft_s": null,
+   "total_s": 2.54,
+   "runs": 1,
+   "tool_call_ok": true,
+   "verdict": "usable",
+   "error": null,
+   "at": "2026-12-09T13:59:53+01:00",
+   "checked_at": "2026-12-09T13:59:53+01:00",
+   "last_updated": "2026-12-09T13:59:53+01:00"
+  },
+  {
+   "route": "OpenRouter DeepInfra fp8 flex (alucord pin)",
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "provider": "openrouter",
+   "pin": "deepinfra/fp8/flex",
+   "price_per_task_usd": 0.2719,
+   "price": [
+    0.0784,
+    0.2352,
+    0.002352
+   ],
+   "http_status": 200,
+   "ttft_s": null,
+   "total_s": 1.17,
+   "runs": 1,
+   "tool_call_ok": true,
+   "verdict": "usable",
+   "error": null,
+   "at": "2026-12-09T13:59:55+01:00",
+   "checked_at": "2026-12-09T13:59:55+01:00",
+   "last_updated": "2026-12-09T13:59:55+01:00"
+  },
+  {
+   "route": "OpenRouter Muse Ember :free",
+   "model": "meta/muse-ember-1.1:free",
+   "provider": "openrouter",
+   "pin": null,
+   "price_per_task_usd": 0.0,
+   "price": [
+    0.0,
+    0.0,
+    null
+   ],
+   "http_status": 200,
+   "ttft_s": null,
+   "total_s": 1.55,
+   "runs": 1,
+   "tool_call_ok": true,
+   "verdict": "usable",
+   "error": null,
+   "at": "2026-12-09T13:59:56+01:00",
+   "checked_at": "2026-12-09T13:59:56+01:00",
+   "last_updated": "2026-12-09T13:59:56+01:00"
+  },
+  {
+   "route": "OpenRouter GPT 6 Luna openai/flex",
+   "model": "openai/gpt-6-luna",
+   "provider": "openrouter",
+   "pin": "openai/flex",
+   "price_per_task_usd": 0.1267,
+   "price": [
+    null,
+    null,
+    0.005
+   ],
+   "http_status": 200,
+   "ttft_s": null,
+   "total_s": 4.36,
+   "runs": 1,
+   "tool_call_ok": true,
+   "verdict": "usable",
+   "error": null,
+   "at": "2026-12-09T14:00:00+01:00",
+   "checked_at": "2026-12-09T14:00:00+01:00",
+   "last_updated": "2026-12-09T14:00:00+01:00"
   },
   {
    "route": "Vertex AI (ADC, GCP credit)",
@@ -401,14 +504,55 @@
    ],
    "http_status": 200,
    "ttft_s": null,
-   "total_s": 1.79,
+   "total_s": 1.34,
    "runs": 1,
    "tool_call_ok": true,
    "verdict": "usable",
    "error": null,
-   "at": "2026-12-09T10:05:54+01:00",
-   "checked_at": "2026-12-09T10:05:54+01:00",
-   "last_updated": "2026-12-09T10:05:54+01:00"
+   "at": "2026-12-09T14:00:02+01:00",
+   "checked_at": "2026-12-09T14:00:02+01:00",
+   "last_updated": "2026-12-09T14:00:02+01:00"
+  }
+ ],
+ "cache_probes": [
+  {
+   "pin": "sail-research/fp4/us",
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "prefix_tokens": 13958,
+   "cached_tokens": 13957,
+   "cold_cost_usd": 1.4577e-05,
+   "warm_cost_usd": 1.4977e-05,
+   "cache_hit_rate": 0.9999,
+   "warm_vs_cold": 1.0274,
+   "http_status": 200,
+   "error": null,
+   "checked_at": "2026-12-09T14:00:02+01:00"
+  },
+  {
+   "pin": "deepinfra/fp8/flex",
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "prefix_tokens": 13958,
+   "cached_tokens": 13952,
+   "cold_cost_usd": 3.4461504e-05,
+   "warm_cost_usd": 3.3991104e-05,
+   "cache_hit_rate": 0.9996,
+   "warm_vs_cold": 0.9863,
+   "http_status": 200,
+   "error": null,
+   "checked_at": "2026-12-09T14:00:11+01:00"
+  },
+  {
+   "pin": "river",
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "prefix_tokens": 13958,
+   "cached_tokens": 13824,
+   "cold_cost_usd": 5.16576e-05,
+   "warm_cost_usd": 5.06976e-05,
+   "cache_hit_rate": 0.9904,
+   "warm_vs_cold": 0.9814,
+   "http_status": 200,
+   "error": null,
+   "checked_at": "2026-12-09T14:00:24+01:00"
   }
  ],
  "price_disagreements": [
@@ -428,8 +572,8 @@
    ],
    "gap_pct": 38.9,
    "note": "in/out/cache per 1M USD; >5% apart",
-   "checked_at": "2026-12-09T10:05:54+01:00",
-   "last_updated": "2026-12-09T10:05:54+01:00"
+   "checked_at": "2026-12-09T14:00:02+01:00",
+   "last_updated": "2026-12-09T14:00:02+01:00"
   },
   {
    "route": "OpenRouter River (your fleet pin)",
@@ -447,11 +591,12 @@
    ],
    "gap_pct": 38.9,
    "note": "in/out/cache per 1M USD; >5% apart",
-   "checked_at": "2026-12-09T10:05:54+01:00",
-   "last_updated": "2026-12-09T10:05:54+01:00"
+   "checked_at": "2026-12-09T14:00:02+01:00",
+   "last_updated": "2026-12-09T14:00:02+01:00"
   }
  ],
  "proposals": [
-  "Nous Portal has no credits (402). It is the last fallback rung on every home, so either top it up or replace that rung with a route that answers."
+  "Nous Portal has no credits (402). It is the last fallback rung on every home, so either top it up or replace that rung with a route that answers.",
+  "openrouter-deepinfra-flex pays $0.272/task on openrouter pin deepinfra/fp8/flex for deepseek/deepseek-v4.1-flash-1017; sail-research/fp4/us bills $0.148/task (OpenRouter Sail Research fp4/us flex (cheapest live), verified with a live tool call)."
  ]
 }
